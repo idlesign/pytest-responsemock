@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 import httpx
 import pytest
 import requests
@@ -99,6 +101,13 @@ def test_httpx_headers(response_mock):
         assert result.headers['Content-Type'] == 'image/png'
         assert result.headers['Content-Language'] == 'ru'
         assert result.content == b'Nicer'
+
+
+def test_reject_unsupported_backend(response_mock: Callable) -> None:
+    rule = "GET https://example.test/data -> 200 :ok"
+
+    with pytest.raises(ValueError, match="Unsupported backend: request"), response_mock(rule, backend="request"):
+        pass
 
 
 def test_both_backends(response_mock):
