@@ -157,11 +157,11 @@ def response_mock(
 
     parsed = parse_rules(rules)
 
-    use_requests = backend != 'httpx'
-    use_httpx = backend != 'requests'
+    use_requests = backend in ("requests", "all")
+    use_httpx = backend in ("httpx", "all")
 
     if not (use_requests or use_httpx):
-        raise ValueError(f'Unsupported backend: {backend}')
+        raise ValueError(f"Unsupported backend: {backend}")
 
     with ExitStack() as stack:
 
