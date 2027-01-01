@@ -1,6 +1,6 @@
 # pytest-responsemock changelog
 
-### Unreleased
+### v2.0.1 [2027-01-01]
 * ** Add reject unsupported response_mock backends.
 
 ### v2.0.0 [2026-11-17]
