@@ -1,5 +1,8 @@
 # pytest-responsemock changelog
 
+### Unreleased
+* ** Add reject unsupported response_mock backends.
+
 ### v2.0.0 [2026-11-17]
 * ++ Added httpx support (sync and async clients) via respx package: `backend` argument of `response_mock` manager selects the backend (`requests`/`httpx`/`all`), `aresponse_mock` fixture is an httpx-oriented shortcut.
 
